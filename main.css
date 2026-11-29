@@ -7,6 +7,12 @@
 	--dark: black;
 }
 
+@font-face {
+	font-family: "American Captain";
+	src: url("fonts/American%20Captain.ttf") format("truetype");
+	font-display: swap;
+}
+
 /* reset */
 * {
 	margin: 0;
@@ -14,16 +20,16 @@
 	box-sizing: border-box;
 }
 
-/* the default styles for the elements */
 body {
 	font-family: Arial, Helvetica, sans-serif;
-    font-size: 100%;
-    width: 80%;
-    margin: auto;
-    border: 3px solid var(--primary-color);
+	font-size: 100%;
+	width: 80%;
+	margin: auto;
+	border: 3px solid var(--primary-color);
 }
+
 header, section, aside, footer { padding: 1em; }
-h1, h2, h3, p, article, blockquote { padding-bottom: .5em; }
+h1, h2, h3, p, article, blockquote, figure { padding-bottom: .5em; }
 h1 { font-size: 150%; }
 h2 { font-size: 120%; }
 h3 { font-size: 110%; }
@@ -34,45 +40,59 @@ li { padding-bottom: .75em; }
 /* the styles for the header */
 header {
 	border-bottom: 3px solid var(--primary-color);
-	background-image: linear-gradient(30deg, 
-		var(--accent-color) 0%, 
-		var(--light-accent) 25%, 
-		var(--light) 50%, 
-		var(--light-accent) 75%, 
+	background-image: linear-gradient(30deg,
+		var(--accent-color) 0%,
+		var(--light-accent) 25%,
+		var(--light) 50%,
+		var(--light-accent) 75%,
 		var(--accent-color) 100%);
-	& h2 {
-		font-size: 175%;
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	& h1 {
+		font-family: "American Captain", Impact, sans-serif;
+		font-size: clamp(2rem, 5vw, 3rem);
 		color: var(--primary-color);
 		padding-bottom: 0;
 	}
-	& h3 {
-		font-size: 130%;
-		font-style: italic;
-	}
 	& img {
-		float: left;
-		margin: 0 30px;
-		width: clamp(40px, 15%, 66px);
+		width: clamp(48px, 12%, 80px);
+		height: auto;
 	}
 }
 
 /* the styles for the main element */
 main {
-	clear: left;
 	display: flex;
+	align-items: flex-start;
 }
 
 /* the styles for the section */
 section {
-	flex-basis: 75%;
-	& h1 {
-		padding-top: .5em;
-	}
+	flex: 3;
+	min-width: 0;
 	& h2 {
 		color: var(--primary-color);
 	}
+	& h2 + figure {
+		float: left;
+		width: min(40%, 240px);
+		margin: 0 1em .75em 0;
+		padding: 0;
+		& img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border: 1px solid var(--dark);
+		}
+		& figcaption {
+			font-size: .9em;
+			font-style: italic;
+			padding-top: .35em;
+		}
+	}
 	& article + h2 {
-		clear: left;
+		clear: both;
 		border-top: 3px solid var(--primary-color);
 		padding-top: .5em;
 	}
@@ -82,27 +102,25 @@ section {
 	}
 }
 
-/* the styles for the article */
-article {
-	border-top: 3px solid var(--primary-color);
-	padding-top: .5em;
-	margin-bottom: .5em;
-	& img {
-		float: left;
-		margin: .25em 1em 1em 0;
-		border: 1px solid var(--dark);
-		width: min(100%, 225px);
-	}
-}
-
 /* the styles for the aside */
 aside {
-	flex-basis: 25%;
+	flex: 1;
+	min-width: 190px;
 	& h2 {
 		color: var(--primary-color);
 	}
-	& img {
-		margin-bottom: .9em;
+	& li a {
+		display: flex;
+		align-items: center;
+		gap: .6em;
+		color: var(--primary-color);
+		font-weight: bold;
+		text-decoration: none;
+	}
+	& li img {
+		width: 28px;
+		height: 28px;
+		object-fit: contain;
 	}
 }
 
@@ -112,6 +130,12 @@ footer {
 	& p {
 		text-align: center;
 		color: white;
-		padding-bottom: 0; 
+		padding-bottom: 0;
 	}
+}
+
+@media (max-width: 700px) {
+	body { width: 100%; }
+	main { display: block; }
+	section h2 + figure { width: min(45%, 200px); }
 }
