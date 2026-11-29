@@ -1,8 +1,8 @@
 /* variables */
 :root {
-	--primary-color: #931420;
-	--accent-color: #f6bb73;
-	--light-accent: #fffded;
+	--primary-color: steelblue;
+	--accent-color: lightsteelblue;
+	--light-accent: #f7fbff;
 	--light: white;
 	--dark: black;
 }
